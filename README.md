@@ -4,8 +4,29 @@
 **Solution**: One `.xml` file = full product structure, validation, and multi-format output.  
 **Tech**: XML + XSD + XSLT 3.0 + HTML5 (zero backend)
 
-
 ![BuildHardwarewithPureXML Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/CSS)"]
+        UI["package.json, index.html"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["loadSaxonJS, tryNextScript"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["saxon-js"]
+        Audit["[AUDIT] No automated test suite detected"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## ✨ Features
 
