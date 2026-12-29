@@ -4,6 +4,9 @@
 **Solution**: One `.xml` file = full product structure, validation, and multi-format output.  
 **Tech**: XML + XSD + XSLT 3.0 + HTML5 (zero backend)
 
+
+![BuildHardwarewithPureXML Architecture](docs/architecture.svg)
+
 ## ✨ Features
 
 - **Visual BOM Editor**: Hierarchical parts tree with drag-drop interface
