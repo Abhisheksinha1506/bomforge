@@ -4,29 +4,16 @@
 **Solution**: One `.xml` file = full product structure, validation, and multi-format output.  
 **Tech**: XML + XSD + XSLT 3.0 + HTML5 (zero backend)
 
-![bomforge Architecture](docs/architecture.svg)
-
-<details>
-<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
-
 ```mermaid
-flowchart TB
-    subgraph Entry["1. Entry & Interface (JavaScript/CSS)"]
-        UI["package.json, index.html"]
-    end
-    subgraph Core["2. Audited Code Modules"]
-        Logic["loadSaxonJS, tryNextScript"]
-    end
-    subgraph Data["3. State, Assets & Integrations"]
-        Store["saxon-js"]
-        Audit["[AUDIT] No automated test suite detected"]
-    end
-    UI -->|"Invokes / Events"| Logic
-    Logic -->|"Reads / Writes"| Store
-    Logic -.->|"Audit Finding"| Audit
+flowchart LR
+    UI["Visual editor<br/>js/app.js"] <--> BOM["BOM as XML<br/>js/bom-builder.js"]
+    BOM --> Check["Validation<br/>in the browser"]
+    BOM --> Saxon["SaxonJS<br/>js/export.js"]
+    XSLT["Stylesheets<br/>xslt/"] --> Saxon
+    Saxon --> A["Shopping list"]
+    Saxon --> B["Cost summary"]
+    Saxon --> C["Assembly guide"]
 ```
-
-</details>
 
 ## ✨ Features
 
